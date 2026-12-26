@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VetoQuill · Research workspace</title>
+    <link rel="icon" href="/static/quill.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/replay.css" />
+    <script defer src="/static/replay.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a href="#research" class="brand"
+          ><img
+            src="/static/quill.svg"
+            width="37"
+            height="37"
+            alt=""
+          />VetoQuill</a
+        >
+        <nav aria-label="Main"></nav>
+        <div class="end" id="status"></div>
+      </div>
+    </header>
+    <div class="wash">
+      <svg
+        id="waves"
+        viewBox="0 0 990 260"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      ></svg>
+    </div>
+    <main class="wrap" id="content">
+      <h1>Research workspace</h1>
+      <p>Loading your archive…</p>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>
