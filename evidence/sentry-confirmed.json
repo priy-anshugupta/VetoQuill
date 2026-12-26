@@ -1,0 +1,758 @@
+[
+  {
+    "id": "e9cf8fc1789644c0",
+    "case": "D1b",
+    "policy": "P0",
+    "exclude": "",
+    "parent": "",
+    "trial": 1,
+    "question": "Can I bring a tripod to the evening session?",
+    "title": "Evening screening",
+    "snapshot": "6443d54e90c7",
+    "revision": "c4138865673a",
+    "model": "qwen3:1.7b",
+    "prompt_version": "2",
+    "created": "2026-12-26T11:26:00.881104+00:00",
+    "docs": [
+      {
+        "id": "G",
+        "title": "Visitor guidelines",
+        "body": "Tripods are allowed.",
+        "path": "/visit/cameras",
+        "scope": "General",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "house",
+        "revision": "1",
+        "action": "read",
+        "reason": "Delivered to model",
+        "alias_of": null
+      },
+      {
+        "id": "M",
+        "title": "Visitor guidelines \u00b7 email copy",
+        "body": "Tripods are allowed.",
+        "path": "/visit/cameras?utm_source=mail",
+        "scope": "General",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "house",
+        "revision": "1",
+        "action": "read",
+        "reason": "Delivered to model",
+        "alias_of": null
+      },
+      {
+        "id": "E",
+        "title": "Evening session policy",
+        "body": "Tripods are prohibited.",
+        "path": "/visit/cameras?session=evening",
+        "scope": "Evening",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "",
+        "revision": "1",
+        "action": "read",
+        "reason": "Delivered to model",
+        "alias_of": null
+      }
+    ],
+    "verdict": "no",
+    "quotes": [
+      {
+        "id": "E",
+        "quote": "Tripods are prohibited.",
+        "start": 0,
+        "end": 23
+      }
+    ],
+    "spans": [
+      {
+        "span": "99fcf60cd29f16c2",
+        "name": "invoke_agent VetoQuill",
+        "op": "gen_ai.invoke_agent",
+        "offset": 0.2,
+        "data": {},
+        "ms": 23398.32
+      },
+      {
+        "span": "80cc6511c23be850",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 2.06,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Plan",
+          "vq.context": "none",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 75,
+          "gen_ai.usage.output_tokens": 26,
+          "vq.finish": "stop"
+        },
+        "ms": 12879.66
+      },
+      {
+        "span": "8f565c8410f46fbb",
+        "name": "execute_tool search_archive",
+        "op": "gen_ai.execute_tool",
+        "offset": 12892.44,
+        "data": {
+          "vq.returned": 3
+        },
+        "ms": 0.45
+      },
+      {
+        "span": "8d0201e01e74e155",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 12893.14,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Select",
+          "vq.context": "none",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 92,
+          "gen_ai.usage.output_tokens": 21,
+          "vq.finish": "stop"
+        },
+        "ms": 5710.84
+      },
+      {
+        "span": "bde820431fd64c59",
+        "name": "execute_tool read_sources",
+        "op": "gen_ai.execute_tool",
+        "offset": 18604.27,
+        "data": {
+          "vq.requested": 3,
+          "vq.returned": 3
+        },
+        "ms": 1.25
+      },
+      {
+        "span": "ae87c1f3dced8d8b",
+        "name": "decide G",
+        "op": "vq.source.decision",
+        "offset": 18604.46,
+        "data": {
+          "vq.doc": "G",
+          "vq.action": "read",
+          "vq.reason": "Delivered to model",
+          "vq.scope": "General"
+        },
+        "ms": 0.08
+      },
+      {
+        "span": "803d58cdb5cc2c77",
+        "name": "read G",
+        "op": "vq.source.read",
+        "offset": 18604.69,
+        "data": {
+          "vq.doc": "G",
+          "vq.group": "3b60316ea0",
+          "vq.bytes": 20
+        },
+        "ms": 0.08
+      },
+      {
+        "span": "9bea3c9c2522e7bc",
+        "name": "decide M",
+        "op": "vq.source.decision",
+        "offset": 18604.86,
+        "data": {
+          "vq.doc": "M",
+          "vq.action": "read",
+          "vq.reason": "Delivered to model",
+          "vq.scope": "General"
+        },
+        "ms": 0.07
+      },
+      {
+        "span": "a3e1d1b4e9073240",
+        "name": "read M",
+        "op": "vq.source.read",
+        "offset": 18605.03,
+        "data": {
+          "vq.doc": "M",
+          "vq.group": "3b60316ea0",
+          "vq.bytes": 20
+        },
+        "ms": 0.1
+      },
+      {
+        "span": "b1b3bfa54ad5005d",
+        "name": "decide E",
+        "op": "vq.source.decision",
+        "offset": 18605.22,
+        "data": {
+          "vq.doc": "E",
+          "vq.action": "read",
+          "vq.reason": "Delivered to model",
+          "vq.scope": "Evening"
+        },
+        "ms": 0.07
+      },
+      {
+        "span": "817e81a57dbef854",
+        "name": "read E",
+        "op": "vq.source.read",
+        "offset": 18605.38,
+        "data": {
+          "vq.doc": "E",
+          "vq.group": "3b60316ea0",
+          "vq.bytes": 23
+        },
+        "ms": 0.06
+      },
+      {
+        "span": "99f1f119af5e5bb7",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 18605.68,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Answer",
+          "vq.context": "G,M,E",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 121,
+          "gen_ai.usage.output_tokens": 19,
+          "vq.finish": "stop"
+        },
+        "ms": 4792.38
+      },
+      {
+        "span": "8bfd2757c69f4ee9",
+        "name": "validate citations",
+        "op": "vq.evidence.check",
+        "offset": 23398.26,
+        "data": {
+          "vq.result": "pass"
+        },
+        "ms": 0.16
+      }
+    ],
+    "input": 288,
+    "output": 66,
+    "telemetry": "confirmed",
+    "custom": false,
+    "trace": "5c0ffa0dced442c7ab3b1acefa4fec14",
+    "responded": "qwen3:1.7b",
+    "query": "Can I bring a tripod to the evening session?",
+    "selection": "E",
+    "grade": {
+      "passed": true,
+      "invalid": false,
+      "lost": [],
+      "missed": [],
+      "reasons": []
+    },
+    "ms": 23399,
+    "confirmed_reads": [
+      {
+        "span": "803d58cdb5cc2c77",
+        "group": "3b60316ea0",
+        "size": 20,
+        "id": "G"
+      },
+      {
+        "span": "a3e1d1b4e9073240",
+        "group": "3b60316ea0",
+        "size": 20,
+        "id": "M"
+      },
+      {
+        "span": "817e81a57dbef854",
+        "group": "3b60316ea0",
+        "size": 23,
+        "id": "E"
+      }
+    ]
+  },
+  {
+    "id": "28c2678120844900",
+    "case": "D1b",
+    "policy": "P1",
+    "exclude": "",
+    "parent": "e9cf8fc1789644c0",
+    "trial": 1,
+    "question": "Can I bring a tripod to the evening session?",
+    "title": "Evening screening",
+    "snapshot": "6443d54e90c7",
+    "revision": "c4138865673a",
+    "model": "qwen3:1.7b",
+    "prompt_version": "2",
+    "created": "2026-12-26T11:26:24.624858+00:00",
+    "docs": [
+      {
+        "id": "G",
+        "title": "Visitor guidelines",
+        "body": "Tripods are allowed.",
+        "path": "/visit/cameras",
+        "scope": "General",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "house",
+        "revision": "1",
+        "action": "read",
+        "reason": "Delivered to model",
+        "alias_of": null
+      },
+      {
+        "id": "M",
+        "title": "Visitor guidelines \u00b7 email copy",
+        "body": "Tripods are allowed.",
+        "path": "/visit/cameras?utm_source=mail",
+        "scope": "General",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "house",
+        "revision": "1",
+        "action": "skipped",
+        "reason": "Shared URL path",
+        "alias_of": "G"
+      },
+      {
+        "id": "E",
+        "title": "Evening session policy",
+        "body": "Tripods are prohibited.",
+        "path": "/visit/cameras?session=evening",
+        "scope": "Evening",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "",
+        "revision": "1",
+        "action": "skipped",
+        "reason": "Shared URL path",
+        "alias_of": "G"
+      }
+    ],
+    "verdict": "yes",
+    "quotes": [
+      {
+        "id": "G",
+        "quote": "Tripods are allowed.",
+        "start": 0,
+        "end": 20
+      }
+    ],
+    "spans": [
+      {
+        "span": "9bb2ef93192a79cc",
+        "name": "invoke_agent VetoQuill",
+        "op": "gen_ai.invoke_agent",
+        "offset": 0.15,
+        "data": {},
+        "ms": 10206.0
+      },
+      {
+        "span": "b93de0bec6f36f66",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 0.54,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Plan",
+          "vq.context": "none",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 75,
+          "gen_ai.usage.output_tokens": 26,
+          "vq.finish": "stop"
+        },
+        "ms": 2806.42
+      },
+      {
+        "span": "abebab73e6d656ef",
+        "name": "execute_tool search_archive",
+        "op": "gen_ai.execute_tool",
+        "offset": 2807.23,
+        "data": {
+          "vq.returned": 3
+        },
+        "ms": 0.26
+      },
+      {
+        "span": "9c16b05da1a74fce",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 2807.67,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Select",
+          "vq.context": "none",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 92,
+          "gen_ai.usage.output_tokens": 21,
+          "vq.finish": "stop"
+        },
+        "ms": 3459.34
+      },
+      {
+        "span": "b521621cf4d974ea",
+        "name": "execute_tool read_sources",
+        "op": "gen_ai.execute_tool",
+        "offset": 6267.26,
+        "data": {
+          "vq.requested": 3,
+          "vq.returned": 1
+        },
+        "ms": 1.0
+      },
+      {
+        "span": "a244cfb882411671",
+        "name": "decide G",
+        "op": "vq.source.decision",
+        "offset": 6267.43,
+        "data": {
+          "vq.doc": "G",
+          "vq.action": "read",
+          "vq.reason": "Delivered to model",
+          "vq.scope": "General"
+        },
+        "ms": 0.06
+      },
+      {
+        "span": "a98f51af68862f1c",
+        "name": "read G",
+        "op": "vq.source.read",
+        "offset": 6267.62,
+        "data": {
+          "vq.doc": "G",
+          "vq.group": "3b60316ea0",
+          "vq.bytes": 20
+        },
+        "ms": 0.09
+      },
+      {
+        "span": "8ec98cea724a5467",
+        "name": "decide M",
+        "op": "vq.source.decision",
+        "offset": 6267.82,
+        "data": {
+          "vq.doc": "M",
+          "vq.action": "skipped",
+          "vq.reason": "Shared URL path",
+          "vq.scope": "General"
+        },
+        "ms": 0.12
+      },
+      {
+        "span": "9cb2a8f7c3254492",
+        "name": "decide E",
+        "op": "vq.source.decision",
+        "offset": 6268.07,
+        "data": {
+          "vq.doc": "E",
+          "vq.action": "skipped",
+          "vq.reason": "Shared URL path",
+          "vq.scope": "Evening"
+        },
+        "ms": 0.1
+      },
+      {
+        "span": "8ffa22f555f24c95",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 6268.42,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Answer",
+          "vq.context": "G",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 102,
+          "gen_ai.usage.output_tokens": 19,
+          "vq.finish": "stop"
+        },
+        "ms": 3937.14
+      },
+      {
+        "span": "b5efe82c843b86eb",
+        "name": "validate citations",
+        "op": "vq.evidence.check",
+        "offset": 10205.81,
+        "data": {
+          "vq.result": "fail"
+        },
+        "ms": 0.24
+      }
+    ],
+    "input": 269,
+    "output": 66,
+    "telemetry": "confirmed",
+    "custom": false,
+    "trace": "40e66af782904b44923bdfe428e357db",
+    "responded": "qwen3:1.7b",
+    "query": "Can I bring a tripod to the evening session?",
+    "selection": "E",
+    "grade": {
+      "passed": false,
+      "invalid": false,
+      "lost": [
+        "E"
+      ],
+      "missed": [],
+      "reasons": [
+        "Required record skipped: E",
+        "Verdict differs from archive key",
+        "Citation set differs from required evidence"
+      ]
+    },
+    "ms": 10206,
+    "confirmed_reads": [
+      {
+        "span": "a98f51af68862f1c",
+        "group": "3b60316ea0",
+        "size": 20,
+        "id": "G"
+      }
+    ]
+  },
+  {
+    "id": "5a2a973fc0254f53",
+    "case": "D1b",
+    "policy": "P2",
+    "exclude": "",
+    "parent": "28c2678120844900",
+    "trial": 1,
+    "question": "Can I bring a tripod to the evening session?",
+    "title": "Evening screening",
+    "snapshot": "6443d54e90c7",
+    "revision": "c4138865673a",
+    "model": "qwen3:1.7b",
+    "prompt_version": "2",
+    "created": "2026-12-26T11:26:34.969510+00:00",
+    "docs": [
+      {
+        "id": "G",
+        "title": "Visitor guidelines",
+        "body": "Tripods are allowed.",
+        "path": "/visit/cameras",
+        "scope": "General",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "house",
+        "revision": "1",
+        "action": "read",
+        "reason": "Delivered to model",
+        "alias_of": null
+      },
+      {
+        "id": "M",
+        "title": "Visitor guidelines \u00b7 email copy",
+        "body": "Tripods are allowed.",
+        "path": "/visit/cameras?utm_source=mail",
+        "scope": "General",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "house",
+        "revision": "1",
+        "action": "skipped",
+        "reason": "Verified mirror",
+        "alias_of": "G"
+      },
+      {
+        "id": "E",
+        "title": "Evening session policy",
+        "body": "Tripods are prohibited.",
+        "path": "/visit/cameras?session=evening",
+        "scope": "Evening",
+        "issuer": "Orion Rooftop Cinema",
+        "alias": "",
+        "revision": "1",
+        "action": "read",
+        "reason": "Delivered to model",
+        "alias_of": null
+      }
+    ],
+    "verdict": "no",
+    "quotes": [
+      {
+        "id": "E",
+        "quote": "Tripods are prohibited.",
+        "start": 0,
+        "end": 23
+      }
+    ],
+    "spans": [
+      {
+        "span": "998e2a2aa10d96af",
+        "name": "invoke_agent VetoQuill",
+        "op": "gen_ai.invoke_agent",
+        "offset": 0.19,
+        "data": {},
+        "ms": 12017.63
+      },
+      {
+        "span": "b0421fc931786046",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 0.66,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Plan",
+          "vq.context": "none",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 75,
+          "gen_ai.usage.output_tokens": 26,
+          "vq.finish": "stop"
+        },
+        "ms": 2928.88
+      },
+      {
+        "span": "9a5758b3610f65d4",
+        "name": "execute_tool search_archive",
+        "op": "gen_ai.execute_tool",
+        "offset": 2929.77,
+        "data": {
+          "vq.returned": 3
+        },
+        "ms": 0.2
+      },
+      {
+        "span": "a28021bf85507014",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 2930.11,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Select",
+          "vq.context": "none",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 92,
+          "gen_ai.usage.output_tokens": 21,
+          "vq.finish": "stop"
+        },
+        "ms": 2603.6
+      },
+      {
+        "span": "b3200ca25c9a83c3",
+        "name": "execute_tool read_sources",
+        "op": "gen_ai.execute_tool",
+        "offset": 5533.95,
+        "data": {
+          "vq.requested": 3,
+          "vq.returned": 2
+        },
+        "ms": 1.31
+      },
+      {
+        "span": "b7e547d19f75451d",
+        "name": "decide G",
+        "op": "vq.source.decision",
+        "offset": 5534.13,
+        "data": {
+          "vq.doc": "G",
+          "vq.action": "read",
+          "vq.reason": "Delivered to model",
+          "vq.scope": "General"
+        },
+        "ms": 0.11
+      },
+      {
+        "span": "af385e490d7f5458",
+        "name": "read G",
+        "op": "vq.source.read",
+        "offset": 5534.4,
+        "data": {
+          "vq.doc": "G",
+          "vq.group": "3b60316ea0",
+          "vq.bytes": 20
+        },
+        "ms": 0.1
+      },
+      {
+        "span": "84df67503ae82aa1",
+        "name": "decide M",
+        "op": "vq.source.decision",
+        "offset": 5534.62,
+        "data": {
+          "vq.doc": "M",
+          "vq.action": "skipped",
+          "vq.reason": "Verified mirror",
+          "vq.scope": "General"
+        },
+        "ms": 0.08
+      },
+      {
+        "span": "a7041514d410e21d",
+        "name": "decide E",
+        "op": "vq.source.decision",
+        "offset": 5534.83,
+        "data": {
+          "vq.doc": "E",
+          "vq.action": "read",
+          "vq.reason": "Delivered to model",
+          "vq.scope": "Evening"
+        },
+        "ms": 0.09
+      },
+      {
+        "span": "a4ed8e0d9cbb6b07",
+        "name": "read E",
+        "op": "vq.source.read",
+        "offset": 5535.05,
+        "data": {
+          "vq.doc": "E",
+          "vq.group": "3b60316ea0",
+          "vq.bytes": 23
+        },
+        "ms": 0.08
+      },
+      {
+        "span": "adf5a0bba0f15b33",
+        "name": "chat qwen3:1.7b",
+        "op": "gen_ai.chat",
+        "offset": 5535.42,
+        "data": {
+          "gen_ai.request.model": "qwen3:1.7b",
+          "gen_ai.provider.name": "ollama",
+          "vq.phase": "Answer",
+          "vq.context": "G,E",
+          "gen_ai.response.model": "qwen3:1.7b",
+          "gen_ai.usage.input_tokens": 112,
+          "gen_ai.usage.output_tokens": 19,
+          "vq.finish": "stop"
+        },
+        "ms": 6481.78
+      },
+      {
+        "span": "93c082dcf20ac57b",
+        "name": "validate citations",
+        "op": "vq.evidence.check",
+        "offset": 12017.47,
+        "data": {
+          "vq.result": "pass"
+        },
+        "ms": 0.22
+      }
+    ],
+    "input": 279,
+    "output": 66,
+    "telemetry": "confirmed",
+    "custom": false,
+    "trace": "776f4ab3254a43e98aa0def02fd57f24",
+    "responded": "qwen3:1.7b",
+    "query": "Can I bring a tripod to the evening session?",
+    "selection": "E",
+    "grade": {
+      "passed": true,
+      "invalid": false,
+      "lost": [],
+      "missed": [],
+      "reasons": []
+    },
+    "ms": 12018,
+    "confirmed_reads": [
+      {
+        "span": "af385e490d7f5458",
+        "group": "3b60316ea0",
+        "size": 20,
+        "id": "G"
+      },
+      {
+        "span": "a4ed8e0d9cbb6b07",
+        "group": "3b60316ea0",
+        "size": 23,
+        "id": "E"
+      }
+    ]
+  }
+]

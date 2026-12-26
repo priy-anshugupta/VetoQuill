@@ -1,0 +1,247 @@
+.chapters,
+.casebody {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 22px;
+}
+.chapter {
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.chapter:hover {
+  background: #faf8ff;
+}
+.chapter[aria-pressed="true"] {
+  background: #f6f2ff;
+  border-color: #7442be;
+  box-shadow: 0 0 0 1px #7442be;
+}
+.chapter-result,
+.keyline,
+.shotlinks,
+.report-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chapter-result strong {
+  font: 560 31px/1.12 var(--serif);
+  letter-spacing: -1px;
+}
+.kicker,
+.chapter-cost {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--sub);
+}
+.kicker {
+  color: var(--purple);
+}
+.casebody {
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 26px 0 2px;
+}
+.receipt {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.receipt:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.receipt > b {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  color: var(--purple);
+  background: var(--lav);
+  border-radius: 9px;
+}
+.receipt.skipped > b {
+  color: var(--sub);
+  background: #f1f0f5;
+}
+.receipt small {
+  display: block;
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+.receipt div span {
+  font-size: 14px;
+}
+.finding {
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: #f8f7fc;
+}
+.finding h3 {
+  font: 560 27px/1.17 var(--serif);
+  letter-spacing: -0.8px;
+  margin: 8px 0 12px;
+}
+.finding p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b475c;
+  margin: 0 0 15px;
+}
+.keyline {
+  border-top: 1px solid #e6e1ef;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.keyline code {
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: var(--sub);
+}
+.captures img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+.captures p {
+  font-size: 13px;
+  color: var(--sub);
+}
+.report-heading {
+  margin: 16px 0 0;
+}
+.report-heading span {
+  color: var(--sub);
+  font-size: 13px;
+}
+.trial-meta {
+  color: var(--sub);
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  nav {
+    gap: 10px;
+  }
+  .chapter {
+    padding: 12px;
+  }
+  .finding .toolbar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 830px) {
+  .casebody {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .chapters {
+    gap: 7px;
+  }
+  .chapter {
+    padding: 10px;
+  }
+  .chapter-cost {
+    font-size: 12px;
+  }
+  .finding {
+    padding: 16px;
+  }
+}
+@media (max-width: 600px) {
+  nav a .ic {
+    display: none;
+  }
+  nav {
+    gap: 0;
+  }
+  nav a {
+    font-size: 12px;
+    padding: 0 3px;
+  }
+  .top .end .plain {
+    font-size: 11px;
+  }
+  .chapters {
+    grid-template-columns: 1fr;
+  }
+  .chapter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chapter-cost {
+    display: none;
+  }
+  .chapter-result strong {
+    font-size: 20px;
+  }
+  .kicker {
+    font-size: 12px;
+  }
+  .receipt {
+    gap: 7px;
+    grid-template-columns: 27px minmax(0, 1fr) auto;
+  }
+  .receipt small {
+    font-size: 11px;
+  }
+  .receipt strong {
+    font-size: 14px;
+  }
+  .finding .primary,
+  .finding .soft {
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+  .shotlinks .soft {
+    font-size: 12px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .provenance code,
+  details code {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 365px) {
+  .chapter-result .badge {
+    display: none;
+  }
+  #status .plain {
+    font-size: 0;
+  }
+  nav a {
+    font-size: 11px;
+  }
+}
+
+.decision-note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: #f6f3fc;
+}
+.trials .row {
+  flex-wrap: wrap;
+}
+.receipt.skipped > div > span {
+  color: var(--sub);
+}
