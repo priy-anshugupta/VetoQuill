@@ -16,10 +16,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-import engine
-import telemetry as tel
-from archive import CASES, POLICIES, REVISION
-from study import gates, protocol
+from vetoquill import engine
+from vetoquill import telemetry as tel
+from vetoquill.archive import CASES, POLICIES, REVISION
+from vetoquill.study import gates, protocol
 
 ROOT = Path(__file__).parent
 DB = os.getenv("VQ_DB", str(ROOT / "runs.sqlite"))

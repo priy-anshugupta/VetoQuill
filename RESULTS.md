@@ -32,10 +32,10 @@ Earlier development studies include a grouped trace, a model timeout and an orde
 
 ## Reproduce and audit
 
-1. Run `.venv/Scripts/python.exe verify_evidence.py` from the project root to check the packaged archive offline. It independently recomputes grades, token sums and decisions and checks trace and span consistency. It cannot establish fresh cloud delivery without access to Sentry.
+1. Run `.venv/Scripts/python.exe -m scripts.verify_evidence` from the project root to check the packaged archive offline. It independently recomputes grades, token sums and decisions and checks trace and span consistency. It cannot establish fresh cloud delivery without access to Sentry.
 2. Start the app and open **Trace replay** to inspect the original failure. Open **Studies** to inspect the full comparison.
-3. For a new study, configure Ollama and Sentry as described in the [README](README.md). Run the full study with demo sampling enabled. While Sentry indexes the final spans, confirmations can lag. A missing trace blocks promotion.
-4. Export the report from Studies or run `.venv/Scripts/python.exe study_report.py STUDY_ID --bundle local/new-study.json`. A new run has different trace IDs and timings.
+3. For a new study, configure Ollama and Sentry as described in the [setup guide](docs/operations.md#connect-sentry). Run the full study with demo sampling enabled. While Sentry indexes the final spans, confirmations can lag. A missing trace blocks promotion.
+4. Export the report from Studies or run `.venv/Scripts/python.exe -m scripts.study_report STUDY_ID --bundle local/new-study.json`. A new run has different trace IDs and timings.
 
 ## Application checks
 

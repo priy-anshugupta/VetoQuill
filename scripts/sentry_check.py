@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
-import engine
-import telemetry as tel
+from vetoquill import engine
+from vetoquill import telemetry as tel
 
 
 def main():

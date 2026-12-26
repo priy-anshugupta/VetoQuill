@@ -17,5 +17,5 @@ jobs:
       - run: python -m playwright install --with-deps --only-shell chromium
       - run: python -m ruff check .
       - run: node --check static/app.js && node --check static/replay.js
-      - run: python verify_evidence.py
+      - run: python -m scripts.verify_evidence
       - run: python -m pytest -q

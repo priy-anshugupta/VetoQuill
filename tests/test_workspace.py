@@ -30,7 +30,7 @@ def offline(tmp_path_factory):
     process = subprocess.Popen(
         [sys.executable, "app.py"],
         env=env,
-        cwd=Path(__file__).parent,
+        cwd=Path(__file__).resolve().parents[1],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )

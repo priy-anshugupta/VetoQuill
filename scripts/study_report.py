@@ -7,8 +7,8 @@ import sqlite3
 import time
 from pathlib import Path
 
-from archive import CASES
-from study import gates, protocol
+from vetoquill.archive import CASES
+from vetoquill.study import gates, protocol
 
 
 def snapshot(ledger, study):
@@ -109,7 +109,7 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch("[0-9a-f]{16}", args.study):
         parser.error("Expected a 16-character study ID")
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     target = root / "local" / f"study-{args.study}.json"
     target.parent.mkdir(exist_ok=True)
     while True:

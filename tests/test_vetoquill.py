@@ -16,13 +16,12 @@ os.environ.update(
     SENTRY_DSN="", SENTRY_AUTH_TOKEN="", VQ_DB=str(Path(temp.name) / "test.sqlite")
 )
 import app
-import engine
-import telemetry
-from archive import CASES, E, G, M, decide
-from evaluator import KEYS, evaluate
-from grounding import bind, expand, reconcile, relevant
-from study import gates, protocol
-from study_report import snapshot
+from scripts.study_report import snapshot
+from vetoquill import engine, telemetry
+from vetoquill.archive import CASES, E, G, M, decide
+from vetoquill.evaluator import KEYS, evaluate
+from vetoquill.grounding import bind, expand, reconcile, relevant
+from vetoquill.study import gates, protocol
 
 
 @pytest.fixture
@@ -78,7 +77,7 @@ def test_displayed_span_limits():
         docs = CASES[k]["docs"]
         return 7 + len(docs) + sum(not mirror for _, mirror in decide(docs, p))
 
-    js = (Path(__file__).parent / "static" / "app.js").read_text(encoding="utf8")
+    js = (Path(__file__).resolve().parents[1] / "static" / "app.js").read_text(encoding="utf8")
     for n in (0, 1, 3):
         count = sum(bound(k, p) for k, p, _ in protocol(n))
         if n == 3:

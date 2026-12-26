@@ -11,10 +11,10 @@ from urllib.parse import urlsplit
 import httpx
 import sentry_sdk
 
-import telemetry as tel
-from archive import CASES, REVISION, decide, search
-from evaluator import evaluate
-from grounding import bind, custom_evidence, expand, reconcile, relevant
+from vetoquill import telemetry as tel
+from vetoquill.archive import CASES, REVISION, decide, search
+from vetoquill.evaluator import evaluate
+from vetoquill.grounding import bind, custom_evidence, expand, reconcile, relevant
 
 PROMPT_VERSION = "4"
 MODEL = os.getenv("VQ_MODEL", "qwen3:1.7b")

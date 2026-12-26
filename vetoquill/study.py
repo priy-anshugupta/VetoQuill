@@ -3,8 +3,8 @@
 from math import ceil
 from statistics import median
 
-from archive import CASES, POLICIES
-from engine import proposal
+from vetoquill.archive import CASES, POLICIES
+from vetoquill.engine import proposal
 
 
 def protocol(n):

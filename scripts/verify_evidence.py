@@ -4,9 +4,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from archive import CASES, REVISION
-from evaluator import evaluate
-from study import gates, protocol
+from vetoquill.archive import CASES, REVISION
+from vetoquill.evaluator import evaluate
+from vetoquill.study import gates, protocol
 
 
 def verify_run(r):
@@ -78,4 +78,4 @@ def audit(root):
 
 
 if __name__ == "__main__":
-    audit(Path(__file__).resolve().parent / "evidence")
+    audit(Path(__file__).resolve().parents[1] / "evidence")
